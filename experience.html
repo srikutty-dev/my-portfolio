@@ -22,9 +22,9 @@
     .jump-bar a {
       text-decoration: none;
       color: var(--text-secondary);
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       font-weight: 600;
-      padding: 0.42rem 0.8rem;
+      padding: 0.42rem 0.78rem;
       border-radius: var(--radius-sm);
       border: 1px solid rgba(255, 255, 255, 0.08);
       background: rgba(17, 24, 39, 0.75);
@@ -72,91 +72,120 @@
     <section class="page-header reveal">
       <div class="eyebrow">Full CV Experience · Unabridged</div>
       <h1>Work <span class="text-grad">Experience</span></h1>
-      <p>Complete professional experience as listed in your CV—every role, workstream, migration detail, and governance responsibility included in full.</p>
+      <p>Complete professional experience from your 7-page ERP Consultant CV—including GCC localization, accounting &amp; migrations, manufacturing, CRM, HRMS, Payroll, Travel &amp; Tourism Frappe customizations, BOQ scope, and multi-ERP exposure.</p>
 
       <div class="jump-bar" aria-label="Jump to experience section">
+        <a href="#gcc-projects">GCC &amp; Country Projects</a>
         <a href="#faircode">Faircode Next Infotech</a>
-        <a href="#buying-supply-chain">Buying, Procurement &amp; Supply Chain</a>
-        <a href="#p2p">Procurement &amp; P2P</a>
-        <a href="#accounting-compliance">Accounting, Finance &amp; Multi-Entity</a>
-        <a href="#data-migration">Data Migration &amp; Data Flows</a>
-        <a href="#manufacturing-selling">Manufacturing, Selling &amp; Inventory</a>
-        <a href="#agile-governance">IT Project Lifecycles &amp; Governance</a>
+        <a href="#accounting">Accounting &amp; Finance</a>
+        <a href="#migration">Data &amp; Platform Migration</a>
+        <a href="#manufacturing">Manufacturing</a>
+        <a href="#buying-selling">Buying &amp; Selling</a>
+        <a href="#stock">Stock &amp; Inventory</a>
+        <a href="#crm-hrms-payroll">CRM, HRMS &amp; Payroll</a>
+        <a href="#travel-tourism">Travel &amp; Tourism</a>
+        <a href="#projects-boq-comms">Projects, BOQ &amp; Comms</a>
         <a href="#frutter">Frutter Software Labs</a>
+        <a href="#other-erps">Other ERP Platforms</a>
       </div>
     </section>
 
     <section class="reveal">
       <div class="timeline">
+        <article id="gcc-projects" class="glass-card timeline-node">
+          <div class="role-header">
+            <div>
+              <h2>GCC &amp; Country-Based Project Experience</h2>
+              <div class="role-meta">Jordan · United Arab Emirates · Abu Dhabi</div>
+            </div>
+            <span class="pill">Statutory Workstream</span>
+          </div>
+          <p style="color: var(--text-secondary);">With clients in Jordan, the UAE, and Abu Dhabi, local rules shape the implementation from day one—tax setup, invoice content, currency, statutory reports, and document formats are settled as a dedicated workstream with accounts-team sign-off before opening balances are loaded.</p>
+          <ul class="detail-list">
+            <li><strong>E-Invoicing:</strong> Aligned local tax authority invoice and reporting expectations with ERPNext Sales Invoices, tax templates, and print formats; separated configuration from custom development, wrote developer specs, verified outputs against client invoices before go-live, and trained accounts teams.</li>
+            <li><strong>VAT, Imports &amp; Reporting:</strong> Handled VAT setup and reporting—including custom VAT Returns reporting (not available out of the box) and Bill of Entry documentation for imported goods inside the purchase cycle—documenting gaps against standard reports before requesting builds.</li>
+          </ul>
+        </article>
+
         <article id="faircode" class="glass-card timeline-node">
           <div class="role-header">
             <div>
-              <h2>Product Manager, Project Manager &amp; ERP Functional Consultant</h2>
+              <h2>ERP Functional Consultant / ERPNext Implementation Consultant / Project Manager</h2>
               <div class="role-meta">Faircode Next Infotech Pvt Ltd, Kochi, India</div>
             </div>
             <span class="pill violet">Feb 2024 – Present</span>
           </div>
+          <p style="color: var(--text-secondary);">Full-cycle ownership from first requirement discussion through post-go-live support: functional consulting, process analysis, project coordination, customization planning, data migration, testing, demonstrations, and user training. Standard-first approach—verifying whether ERPNext already covers a requirement (or is underutilized) before recommending custom code, and writing clear specs covering current vs. target flow, affected Doctypes, users, permissions, validations, and acceptance behaviour.</p>
 
-          <div id="buying-supply-chain" class="workstream-block">
-            <h3>Buying, Procurement &amp; Supply Chain Operations</h3>
+          <div id="accounting" class="workstream-block">
+            <h3>Accounting and Finance</h3>
             <ul class="detail-list">
-              <li>Acted as Product Manager for custom-developed SaaS and ERP applications spanning CRM, Manufacturing, Procurement, and core operational modules, owning the product vision, feature prioritization, and functional roadmap.</li>
-              <li>Translated client business challenges into structured product backlogs, user stories, and functional specifications for engineering teams, ensuring alignment between standard ERP architecture and custom SaaS extensions.</li>
-              <li>Guided cross-functional development, QA validation, and release cycles across interconnected applications, maintaining product usability, data integrity, and scalable role-based workflows.</li>
+              <li>Restructured Chart of Accounts hierarchies and validated multi-company accounting setups (Cost Centres, Accounting Dimensions, Profit Centres, branch accounting) for clients moving from Tally, Excel, or other ERPs so Trial Balance, P&amp;L, and Balance Sheet reconcile.</li>
+              <li>Resolved opening-balance migration pitfalls—duplicate-looking customer names, multi-purpose party accounts, overlapping employee categories, and collapsed Debit/Credit columns—by anchoring on the latest Trial Balance and exact ERPNext party mappings.</li>
+              <li>Handled ERPNext's restriction against updating stock accounts directly via Journal Entries (using proper stock transactions instead), plus Journal/Payment Entries, advance payments, project retention billing, India GST, non-India VAT, and standard financial reports.</li>
             </ul>
           </div>
 
-          <div id="p2p" class="workstream-block">
-            <h3>Procurement &amp; Procure-to-Pay (P2P)</h3>
+          <div id="migration" class="workstream-block">
+            <h3>Data Migration, Opening Balances &amp; Platform-to-Platform Transfers</h3>
             <ul class="detail-list">
-              <li>Gathered and documented procurement requirements through structured workshops with buying, warehouse, and finance stakeholders across manufacturing and trading engagements.</li>
-              <li>Mapped P2P processes (RFQ → Supplier Quotation → PO → Purchase Receipt → Purchase Invoice) alongside supplier, item, warehouse, and account master data to standardize purchasing operations.</li>
-              <li>Identified process gaps and proposed solutions for existing procurement setups, migrating users onto underutilized ERP modules to shorten implementation timelines compared with from-scratch rollouts.</li>
-              <li>Wrote functional specifications and user stories detailing business rules, data flows, affected Doctypes, role-based permissions, and validation logic for technical development teams.</li>
-              <li>Coordinated UAT with procurement stakeholders, designing test scenarios and validating end-to-end document flow from requisition through supplier invoicing prior to production cut-over.</li>
-              <li>Configured Bill of Entry documentation for imported goods within the purchase cycle and aligned tax and VAT templates with statutory purchasing and reporting rules.</li>
-              <li>Constructively challenged ad-hoc customization requests, separating standard ERP capabilities from genuine development gaps and documenting change requests with formal stakeholder sign-off.</li>
-              <li>Maintained ownership of post-go-live procurement stabilization, resolving workflow exceptions and training buying teams on standardized approval and reporting practices.</li>
+              <li>Validated file structures and relational links (account names, parent accounts, Party Type, Party) for customers, suppliers, employees, items, addresses, contacts, COA, opening balances, and Journal Entries.</li>
+              <li>Split collapsed accounting blocks by party category while preserving Debit/Credit reconciliation with client accounting sign-off.</li>
+              <li>Executed dependency-ordered bulk loads across interconnected Doctypes—masters (Item Groups, Items, Warehouses, Customers, Suppliers), addresses/contacts, COA, opening balances, then open orders/invoices—in verified batches, fixing errors in source files rather than one-off patches.</li>
+              <li>Directed Tally to ERPNext, Odoo to ERPNext, and SAP to ERPNext migrations: mapping ledger grouping, partner/product models, and master-vs-transaction splits, running test imports, and securing cut-off sign-off.</li>
             </ul>
           </div>
 
-          <div id="accounting-compliance" class="workstream-block">
-            <h3>Accounting, Finance &amp; Multi-Entity Compliance</h3>
+          <div id="manufacturing" class="workstream-block">
+            <h3>Manufacturing</h3>
             <ul class="detail-list">
-              <li>Restructured Chart of Accounts hierarchies and validated multi-company accounting setups (Cost Centres, Profit Centres, branch accounting) to ensure accurate Trial Balance, P&amp;L, and Balance Sheet reporting.</li>
-              <li>Managed opening balance reconciliation and party-wise data validation for Receivables and Payables, resolving duplicate records, overlapping categories, and collapsed Debit/Credit legacy extracts.</li>
-              <li>Configured regional VAT rules, GST (India), e-invoicing templates, and customized VAT Returns reporting across international multi-entity implementations in Jordan, the UAE, and Abu Dhabi.</li>
-              <li>Coordinated statutory localization as a dedicated workstream, securing finance team sign-off on tax templates, invoice formats, and import documentation prior to opening balance migration.</li>
+              <li>Configured finished/semi-finished goods, raw materials, item variants, BOMs, sub-BOMs, Work Orders, operations, workstations, Job Cards, material transfers, and warehouse movement for go-live support.</li>
+              <li>Handled variant-driven BOM selection (e.g., Sales Order colour determining raw material consumption), BOM management concepts for template-generated variants, and multi-level Sub-BOM consumption testing.</li>
+              <li>Delivered door manufacturing setups (size, finish, and colour combinations without manual per-BOM creation) and plastic manufacturing setups (compounding, extrusion, packing workstations, Work Orders/Job Cards, production planning, and tracking reports).</li>
             </ul>
           </div>
 
-          <div id="data-migration" class="workstream-block">
-            <h3>Data Migration &amp; Application Data Flows</h3>
+          <div id="buying-selling" class="workstream-block">
+            <h3>Buying, Procurement, Selling &amp; Distribution</h3>
             <ul class="detail-list">
-              <li>Executed bulk data migration across multiple interconnected Doctypes in strict dependency order: masters (Item Groups, Items, Warehouses, Customers, Suppliers), addresses/contacts, Chart of Accounts, opening balances, and open transactions.</li>
-              <li>Directed platform-to-platform migrations from SAP, Odoo, and Tally into ERPNext, preparing field mappings, running batched test imports, and verifying row counts and financial totals before cut-off.</li>
-              <li>Validated source file schemas against ERPNext relational structures to eliminate free-text mapping errors and maintain referential integrity across interconnected business applications.</li>
-              <li>Collaborated with client accounting and IT teams to confirm source figures, resolve reconciliation variances at the file level, and obtain formal sign-off prior to production cut-over.</li>
+              <li><strong>Buying &amp; Procurement:</strong> Mapped RFQs, Supplier Quotations, POs, Purchase Receipts, Purchase Invoices, and masters; reviewed existing setups to close gaps and adopt unused ERP modules faster than a ground-up rollout.</li>
+              <li><strong>Selling &amp; Distribution:</strong> Delivered Quotations, Sales Orders, Delivery Notes, Sales Invoices, payments, returns, Sales/Warehouse permissions, paid/unpaid/collection/delivery reporting, and dashboard Number Card vs. list-view filter alignment.</li>
             </ul>
           </div>
 
-          <div id="manufacturing-selling" class="workstream-block">
-            <h3>Manufacturing, Selling &amp; Inventory Management</h3>
+          <div id="stock" class="workstream-block">
+            <h3>Stock and Inventory Management</h3>
             <ul class="detail-list">
-              <li>Mapped multi-level manufacturing workflows (finished goods, semi-finished goods, raw materials, item variants, BOMs, sub-BOMs, Work Orders, workstations, and Job Cards) for door and plastic manufacturing clients.</li>
-              <li>Delivered order-to-cash workflows (Quotations, Sales Orders, Delivery Notes, Sales Invoices, payments, and returns) and resolved dashboard Number Card vs. list-view KPI discrepancies by aligning underlying filter logic.</li>
-              <li>Configured Item Templates, Variants, Attributes, and warehouse stock movements (material receipt, issue, and transfer), enforcing buying rate, selling rate, and dimensional attribute validation at item creation.</li>
-              <li>Established Sales and Warehouse role-based permissions restricting record visibility and edit rights while deploying reporting around paid/unpaid invoices, collections, and delivery counts.</li>
+              <li>Configured Item Templates, Variants, Attributes, Groups, warehouses, Stock Entries, and material receipt/issue/transfer flows.</li>
+              <li>Enforced upfront item-master validation (buying/selling rates, height, width, wall size, colour) to prevent downstream pricing/manufacturing mismatches, and evaluated barcode label printers/scanners for functional workflow fit.</li>
             </ul>
           </div>
 
-          <div id="agile-governance" class="workstream-block">
-            <h3>IT Project Lifecycles, Agile Delivery &amp; Stakeholder Management</h3>
+          <div id="crm-hrms-payroll" class="workstream-block">
+            <h3>CRM, HRMS, Attendance &amp; Payroll</h3>
             <ul class="detail-list">
-              <li>Led phased ERP rollouts aligned with client readiness and data quality—prioritizing core Accounting, Inventory, Procurement, and Sales modules in Phase 1 before expanding to secondary departments.</li>
-              <li>Authored Minutes of Meeting, functional specifications, change requests, techno-commercial proposals, data import instructions, and user training materials in clear, plain business language.</li>
-              <li>Bridged business stakeholders and technical engineering teams throughout Agile delivery cycles, tracking requirements from discovery through development review, UAT execution, and go-live communication.</li>
-              <li>Maintained clear governance over original project scope, out-of-scope requests, effort estimates, and commercial sign-offs before initiating custom development.</li>
+              <li><strong>CRM:</strong> Worked with Leads, Opportunities, Deals, and Tasks—including Open Task vs. Lead/Deal-linked Task visibility, Sales Invoice-date task routing, and view-only permissions.</li>
+              <li><strong>HRMS &amp; Attendance:</strong> Managed Employee Master, Employee Check-in, role permissions, HR-Manager-controlled biometric vs. HRMS app tracking and app access, and category rules (Staff, Manager, Normal Worker—including punch-in-only attendance for Managers).</li>
+              <li><strong>Payroll:</strong> Supported end-to-end Salary Components, Structures, Assignments, Payroll Entries, Salary Slips, flexible allowances, and activity/timesheet-linked calculations.</li>
+            </ul>
+          </div>
+
+          <div id="travel-tourism" class="workstream-block">
+            <h3>Travel and Tourism Customization (Frappe)</h3>
+            <ul class="detail-list">
+              <li>Owned specs, dev review, testing, change requests, and billable scope on a customised Frappe Travel Package &amp; Booking platform covering packages, bookings, passengers, Special Requests, finance tracking, Flight/Train/Room records, Booking Returns, and group bookings.</li>
+              <li>Improved grouped passenger views and Package List View logic (auto-pulling Aadhaar for domestic vs. Passport/expiry for international bookings from linked Travel Bookings).</li>
+              <li>Re-architected Special Requests to support combined Flight, Train, and Stay items without overwriting totals, and passenger/journey-wise segment tracking (including multi-leg onward and return journeys).</li>
+              <li>Delivered passenger/booking Finance Lists with multi-installment support and Booking Returns Amount Status (Paid / Unpaid / Pending) with view-only Sales Users and editable Admin/Accounting Manager roles.</li>
+            </ul>
+          </div>
+
+          <div id="projects-boq-comms" class="workstream-block">
+            <h3>Project &amp; Task Management, Construction/BOQ &amp; Governance</h3>
+            <ul class="detail-list">
+              <li><strong>Projects &amp; Tasks:</strong> Validated native Task behaviour before building gaps across general, Lead/Deal, and Sales Invoice-triggered tasks.</li>
+              <li><strong>Construction &amp; BOQ:</strong> Scoped BOQ-driven ERP traceability across rate analysis, quotations, budgets, purchase planning, actual material/labour/equipment costs, progress measurement, RA bills, and realised margin (scoping/advisory depth).</li>
+              <li><strong>Documentation &amp; Phased Planning:</strong> Authored MoMs, requirement docs, functional specs, CRs, techno-commercial proposals, import guides, and training decks in plain language; sequenced core Accounting/Stock/Buying/Selling ahead of Support/CRM while factoring heavy Tally migration effort.</li>
             </ul>
           </div>
         </article>
@@ -164,12 +193,23 @@
         <article id="frutter" class="glass-card timeline-node">
           <div class="role-header">
             <div>
-              <h2>Implementation &amp; Customer Success Associate</h2>
+              <h2>Implementation and Customer Success Associate</h2>
               <div class="role-meta">Frutter Software Labs Pvt Ltd, India</div>
             </div>
             <span class="pill">Jul 2023 – Jan 2024</span>
           </div>
-          <p style="color: var(--text-secondary);">Recorded on your CV for the period July 2023 – January 2024; no additional bullet points are listed under this entry in the PDF.</p>
+          <p style="color: var(--text-secondary);">Supported ERPNext implementation and project delivery across Accounting, Manufacturing, Buying, Selling, Stock, CRM, HRMS, and Payroll—covering client demonstrations, user training, and implementation support that built the foundation for senior functional consulting.</p>
+        </article>
+
+        <article id="other-erps" class="glass-card timeline-node">
+          <div class="role-header">
+            <div>
+              <h2>Other ERP Platforms Experience</h2>
+              <div class="role-meta">Odoo · Zoho · Oracle NetSuite Readiness</div>
+            </div>
+            <span class="pill violet">Cross-Platform</span>
+          </div>
+          <p style="color: var(--text-secondary);">Hands-on Odoo project exposure during Frutter Software Labs alongside Zoho-related process requirements, equipping me to map cross-system workflows rapidly and adapt to platforms such as Oracle NetSuite.</p>
         </article>
       </div>
     </section>
@@ -191,7 +231,3 @@
   <script src="js/main.js"></script>
 </body>
 </html>
-```[cite: 10, 12]
-
-### Upload Note for Your Repo
-Open `experience.html` in `srikutty-dev/my-portfolio`, click the **pencil (Edit)** icon, paste the code above, and click **Commit changes**—Actions will redeploy it automatically.
