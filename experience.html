@@ -8,6 +8,42 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .jump-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-top: 1.25rem;
+      padding: 1rem;
+      border-radius: var(--radius-md);
+      background: rgba(10, 17, 40, 0.85);
+      border: 1px solid rgba(79, 172, 254, 0.25);
+    }
+    .jump-bar a {
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 0.42rem 0.8rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(17, 24, 39, 0.75);
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+    .jump-bar a:hover {
+      color: var(--cyan);
+      border-color: var(--cyan);
+    }
+    .workstream-block {
+      margin-top: 1.65rem;
+      padding-top: 1.35rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .workstream-block h3 {
+      color: var(--cyan);
+      font-size: 1.2rem;
+    }
+  </style>
 </head>
 <body>
   <canvas id="bg-canvas" aria-hidden="true"></canvas>
@@ -34,14 +70,25 @@
 
   <main class="container">
     <section class="page-header reveal">
-      <div class="eyebrow">Career &amp; Delivery Track Record</div>
+      <div class="eyebrow">Full CV Experience · Unabridged</div>
       <h1>Work <span class="text-grad">Experience</span></h1>
-      <p>Complete, uncompressed breakdown of every role, functional workstream, migration scope, and dual-hat Product/Project Management responsibility.</p>
+      <p>Complete professional experience as listed in your CV—every role, workstream, migration detail, and governance responsibility included in full.</p>
+
+      <div class="jump-bar" aria-label="Jump to experience section">
+        <a href="#faircode">Faircode Next Infotech</a>
+        <a href="#buying-supply-chain">Buying, Procurement &amp; Supply Chain</a>
+        <a href="#p2p">Procurement &amp; P2P</a>
+        <a href="#accounting-compliance">Accounting, Finance &amp; Multi-Entity</a>
+        <a href="#data-migration">Data Migration &amp; Data Flows</a>
+        <a href="#manufacturing-selling">Manufacturing, Selling &amp; Inventory</a>
+        <a href="#agile-governance">IT Project Lifecycles &amp; Governance</a>
+        <a href="#frutter">Frutter Software Labs</a>
+      </div>
     </section>
 
     <section class="reveal">
       <div class="timeline">
-        <article class="glass-card timeline-node">
+        <article id="faircode" class="glass-card timeline-node">
           <div class="role-header">
             <div>
               <h2>Product Manager, Project Manager &amp; ERP Functional Consultant</h2>
@@ -49,54 +96,72 @@
             </div>
             <span class="pill violet">Feb 2024 – Present</span>
           </div>
-          <p style="color: var(--text-secondary);"><strong>Dual-Role Mandate:</strong> Operating simultaneously as Functional Consultant and Project Manager—coordinating 10+ cross-functional specialists across concurrent ERPNext/Frappe rollouts, custom SaaS modules, and international tax-localization streams.</p>
-          <div class="pill-row">
-            <span class="pill">Primary: Agile (Scrum / Kanban)</span>
-            <span class="pill violet">Compliance Gates: Waterfall</span>
-            <span class="pill">India · Jordan · UAE · Abu Dhabi</span>
+
+          <div id="buying-supply-chain" class="workstream-block">
+            <h3>Buying, Procurement &amp; Supply Chain Operations</h3>
+            <ul class="detail-list">
+              <li>Acted as Product Manager for custom-developed SaaS and ERP applications spanning CRM, Manufacturing, Procurement, and core operational modules, owning the product vision, feature prioritization, and functional roadmap.</li>
+              <li>Translated client business challenges into structured product backlogs, user stories, and functional specifications for engineering teams, ensuring alignment between standard ERP architecture and custom SaaS extensions.</li>
+              <li>Guided cross-functional development, QA validation, and release cycles across interconnected applications, maintaining product usability, data integrity, and scalable role-based workflows.</li>
+            </ul>
           </div>
 
-          <h3 style="margin-top: 1.35rem;">1. Buying, Procurement &amp; Custom SaaS Product Ownership</h3>
-          <ul class="detail-list">
-            <li>Acted as Product Manager for custom-developed SaaS and ERP applications spanning CRM, Manufacturing, Procurement, and core operational modules, owning product vision, feature prioritization, and functional roadmaps.</li>
-            <li>Translated operational challenges into structured backlogs, user stories, and functional specifications aligned with standard ERP architecture and custom SaaS extensions.</li>
-            <li>Guided cross-functional engineering, QA validation, and release cycles while preserving usability, data integrity, and role-based workflows.</li>
-          </ul>
+          <div id="p2p" class="workstream-block">
+            <h3>Procurement &amp; Procure-to-Pay (P2P)</h3>
+            <ul class="detail-list">
+              <li>Gathered and documented procurement requirements through structured workshops with buying, warehouse, and finance stakeholders across manufacturing and trading engagements.</li>
+              <li>Mapped P2P processes (RFQ → Supplier Quotation → PO → Purchase Receipt → Purchase Invoice) alongside supplier, item, warehouse, and account master data to standardize purchasing operations.</li>
+              <li>Identified process gaps and proposed solutions for existing procurement setups, migrating users onto underutilized ERP modules to shorten implementation timelines compared with from-scratch rollouts.</li>
+              <li>Wrote functional specifications and user stories detailing business rules, data flows, affected Doctypes, role-based permissions, and validation logic for technical development teams.</li>
+              <li>Coordinated UAT with procurement stakeholders, designing test scenarios and validating end-to-end document flow from requisition through supplier invoicing prior to production cut-over.</li>
+              <li>Configured Bill of Entry documentation for imported goods within the purchase cycle and aligned tax and VAT templates with statutory purchasing and reporting rules.</li>
+              <li>Constructively challenged ad-hoc customization requests, separating standard ERP capabilities from genuine development gaps and documenting change requests with formal stakeholder sign-off.</li>
+              <li>Maintained ownership of post-go-live procurement stabilization, resolving workflow exceptions and training buying teams on standardized approval and reporting practices.</li>
+            </ul>
+          </div>
 
-          <h3 style="margin-top: 1.25rem;">2. Procurement &amp; Procure-to-Pay (P2P)</h3>
-          <ul class="detail-list">
-            <li>Facilitated structured workshops across buying, warehouse, and finance teams in manufacturing and trading engagements.</li>
-            <li>Mapped end-to-end P2P flows (RFQ → Supplier Quotation → PO → Purchase Receipt → Purchase Invoice) and master data governance across suppliers, items, warehouses, and accounts.</li>
-            <li>Authored functional specs detailing business rules, data flows, affected Doctypes, role permissions, and validation logic.</li>
-            <li>Configured Bill of Entry documentation for imported goods and aligned tax/VAT templates with statutory reporting rules; owned post-go-live stabilization and buyer training.</li>
-          </ul>
+          <div id="accounting-compliance" class="workstream-block">
+            <h3>Accounting, Finance &amp; Multi-Entity Compliance</h3>
+            <ul class="detail-list">
+              <li>Restructured Chart of Accounts hierarchies and validated multi-company accounting setups (Cost Centres, Profit Centres, branch accounting) to ensure accurate Trial Balance, P&amp;L, and Balance Sheet reporting.</li>
+              <li>Managed opening balance reconciliation and party-wise data validation for Receivables and Payables, resolving duplicate records, overlapping categories, and collapsed Debit/Credit legacy extracts.</li>
+              <li>Configured regional VAT rules, GST (India), e-invoicing templates, and customized VAT Returns reporting across international multi-entity implementations in Jordan, the UAE, and Abu Dhabi.</li>
+              <li>Coordinated statutory localization as a dedicated workstream, securing finance team sign-off on tax templates, invoice formats, and import documentation prior to opening balance migration.</li>
+            </ul>
+          </div>
 
-          <h3 style="margin-top: 1.25rem;">3. Accounting, Finance &amp; Multi-Entity Compliance</h3>
-          <ul class="detail-list">
-            <li>Restructured Chart of Accounts hierarchies and validated multi-company setups (Cost Centres, Profit Centres, branch accounting) for Trial Balance, P&amp;L, and Balance Sheet accuracy.</li>
-            <li>Led opening balance reconciliation and party-wise Receivable/Payable validation, resolving duplicates, overlapping categories, and collapsed Debit/Credit extracts.</li>
-            <li>Configured regional VAT rules, GST (India), e-invoicing templates, and customized VAT Returns reporting across Jordan, the UAE, and Abu Dhabi.</li>
-          </ul>
+          <div id="data-migration" class="workstream-block">
+            <h3>Data Migration &amp; Application Data Flows</h3>
+            <ul class="detail-list">
+              <li>Executed bulk data migration across multiple interconnected Doctypes in strict dependency order: masters (Item Groups, Items, Warehouses, Customers, Suppliers), addresses/contacts, Chart of Accounts, opening balances, and open transactions.</li>
+              <li>Directed platform-to-platform migrations from SAP, Odoo, and Tally into ERPNext, preparing field mappings, running batched test imports, and verifying row counts and financial totals before cut-off.</li>
+              <li>Validated source file schemas against ERPNext relational structures to eliminate free-text mapping errors and maintain referential integrity across interconnected business applications.</li>
+              <li>Collaborated with client accounting and IT teams to confirm source figures, resolve reconciliation variances at the file level, and obtain formal sign-off prior to production cut-over.</li>
+            </ul>
+          </div>
 
-          <h3 style="margin-top: 1.25rem;">4. Data Migration &amp; Application Data Flows</h3>
-          <ul class="detail-list">
-            <li>Executed bulk migrations across interconnected Doctypes in strict dependency order: masters, addresses/contacts, COA, opening balances, and open transactions.</li>
-            <li>Directed platform migrations from SAP, Odoo, and Tally into ERPNext with field mappings, batched test imports, row-count/financial-total verification, and formal sign-offs.</li>
-          </ul>
+          <div id="manufacturing-selling" class="workstream-block">
+            <h3>Manufacturing, Selling &amp; Inventory Management</h3>
+            <ul class="detail-list">
+              <li>Mapped multi-level manufacturing workflows (finished goods, semi-finished goods, raw materials, item variants, BOMs, sub-BOMs, Work Orders, workstations, and Job Cards) for door and plastic manufacturing clients.</li>
+              <li>Delivered order-to-cash workflows (Quotations, Sales Orders, Delivery Notes, Sales Invoices, payments, and returns) and resolved dashboard Number Card vs. list-view KPI discrepancies by aligning underlying filter logic.</li>
+              <li>Configured Item Templates, Variants, Attributes, and warehouse stock movements (material receipt, issue, and transfer), enforcing buying rate, selling rate, and dimensional attribute validation at item creation.</li>
+              <li>Established Sales and Warehouse role-based permissions restricting record visibility and edit rights while deploying reporting around paid/unpaid invoices, collections, and delivery counts.</li>
+            </ul>
+          </div>
 
-          <h3 style="margin-top: 1.25rem;">5. Manufacturing, Selling &amp; Inventory Management</h3>
-          <ul class="detail-list">
-            <li>Mapped multi-level manufacturing (finished/semi-finished goods, raw materials, variants, BOMs, sub-BOMs, Work Orders, workstations, Job Cards) for door and plastic manufacturing clients.</li>
-            <li>Delivered O2C workflows (Quotations, Sales Orders, Delivery Notes, Sales Invoices, payments, returns), Item Templates/Attributes, warehouse stock movements, and RBAC visibility controls.</li>
-          </ul>
-
-          <h3 style="margin-top: 1.25rem;">6. IT Project Lifecycles, Agile Delivery &amp; Stakeholder Governance</h3>
-          <ul class="detail-list">
-            <li>Led Phase 1 core rollouts (Accounting, Inventory, Procurement, Sales) before secondary expansion; authored MoMs, FS, CRs, techno-commercial proposals, import playbooks, and training decks.</li>
-          </ul>
+          <div id="agile-governance" class="workstream-block">
+            <h3>IT Project Lifecycles, Agile Delivery &amp; Stakeholder Management</h3>
+            <ul class="detail-list">
+              <li>Led phased ERP rollouts aligned with client readiness and data quality—prioritizing core Accounting, Inventory, Procurement, and Sales modules in Phase 1 before expanding to secondary departments.</li>
+              <li>Authored Minutes of Meeting, functional specifications, change requests, techno-commercial proposals, data import instructions, and user training materials in clear, plain business language.</li>
+              <li>Bridged business stakeholders and technical engineering teams throughout Agile delivery cycles, tracking requirements from discovery through development review, UAT execution, and go-live communication.</li>
+              <li>Maintained clear governance over original project scope, out-of-scope requests, effort estimates, and commercial sign-offs before initiating custom development.</li>
+            </ul>
+          </div>
         </article>
 
-        <article class="glass-card timeline-node">
+        <article id="frutter" class="glass-card timeline-node">
           <div class="role-header">
             <div>
               <h2>Implementation &amp; Customer Success Associate</h2>
@@ -104,13 +169,7 @@
             </div>
             <span class="pill">Jul 2023 – Jan 2024</span>
           </div>
-          <div class="pill-row">
-            <span class="pill">Methodology: Structured Onboarding &amp; Iterative UAT</span>
-          </div>
-          <ul class="detail-list">
-            <li>Guided customer onboarding, functional configuration, data-readiness reviews, and workflow validation prior to production cut-over.</li>
-            <li>Partnered with implementation and support teams to triage functional defects, document standard operating procedures, and drive post-launch adoption.</li>
-          </ul>
+          <p style="color: var(--text-secondary);">Recorded on your CV for the period July 2023 – January 2024; no additional bullet points are listed under this entry in the PDF.</p>
         </article>
       </div>
     </section>
@@ -132,3 +191,7 @@
   <script src="js/main.js"></script>
 </body>
 </html>
+```[cite: 10, 12]
+
+### Upload Note for Your Repo
+Open `experience.html` in `srikutty-dev/my-portfolio`, click the **pencil (Edit)** icon, paste the code above, and click **Commit changes**—Actions will redeploy it automatically.
