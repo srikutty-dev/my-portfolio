@@ -96,6 +96,33 @@
     });
   }
 
+  // Auto-enhance tables for mobile responsiveness across all pages
+  document.querySelectorAll("table").forEach((table) => {
+    const headers = Array.from(table.querySelectorAll("thead th")).map((th) =>
+      th.textContent.trim()
+    );
+    if (headers.length) {
+      table.classList.add("stack-mobile");
+      table.querySelectorAll("tbody tr").forEach((tr) => {
+        Array.from(tr.children).forEach((cell, idx) => {
+          if (cell.tagName === "TD" && headers[idx] && !cell.hasAttribute("data-label")) {
+            cell.setAttribute("data-label", headers[idx]);
+          }
+        });
+      });
+    }
+    if (
+      table.parentElement &&
+      !table.parentElement.classList.contains("table-wrap") &&
+      !table.parentElement.classList.contains("table-responsive")
+    ) {
+      const wrapper = document.createElement("div");
+      wrapper.className = "table-wrap";
+      table.parentNode.insertBefore(wrapper, table);
+      wrapper.appendChild(table);
+    }
+  });
+
   // HTML5 Canvas particle mesh
   const canvas = document.getElementById("bg-canvas");
   if (!canvas) return;
