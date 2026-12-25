@@ -47,37 +47,54 @@
     tick();
   }
 
-  // Scroll-reveal, counters & skill bars
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (!entry.isIntersecting) return;
-      entry.target.classList.add("visible");
+  // Scroll-reveal, counters & skill bars (mobile-safe for tall sections)
+  const revealSection = (el) => {
+    el.classList.add("visible");
 
-      entry.target.querySelectorAll("[data-target]").forEach((el) => {
-        if (el.dataset.animated) return;
-        el.dataset.animated = "1";
-        const target = parseFloat(el.dataset.target);
-        const suffix = el.dataset.suffix || "";
-        const decimals = parseInt(el.dataset.decimals || "0", 10);
-        const start = performance.now();
-        const step = (now) => {
-          const p = Math.min((now - start) / 1200, 1);
-          const eased = 1 - Math.pow(1 - p, 3);
-          el.textContent = `${(target * eased).toFixed(decimals)}${suffix}`;
-          if (p < 1) requestAnimationFrame(step);
-        };
-        requestAnimationFrame(step);
-      });
-
-      entry.target.querySelectorAll(".progress-fill[data-width]").forEach((bar) => {
-        bar.style.width = `${bar.dataset.width}%`;
-      });
-
-      observer.unobserve(entry.target);
+    el.querySelectorAll("[data-target]").forEach((numEl) => {
+      if (numEl.dataset.animated) return;
+      numEl.dataset.animated = "1";
+      const target = parseFloat(numEl.dataset.target);
+      const suffix = numEl.dataset.suffix || "";
+      const decimals = parseInt(numEl.dataset.decimals || "0", 10);
+      const start = performance.now();
+      const step = (now) => {
+        const p = Math.min((now - start) / 1200, 1);
+        const eased = 1 - Math.pow(1 - p, 3);
+        numEl.textContent = `${(target * eased).toFixed(decimals)}${suffix}`;
+        if (p < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
     });
-  }, { threshold: 0.14 });
 
-  document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+    el.querySelectorAll(".progress-fill[data-width]").forEach((bar) => {
+      bar.style.width = `${bar.dataset.width}%`;
+    });
+  };
+
+  const revealTargets = document.querySelectorAll(".reveal");
+  const isMobileOrShort = window.innerWidth <= 820;
+
+  if (!("IntersectionObserver" in window)) {
+    revealTargets.forEach(revealSection);
+  } else {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        revealSection(entry.target);
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: isMobileOrShort ? 0.01 : 0.08, rootMargin: "0px 0px -20px 0px" });
+
+    revealTargets.forEach((el) => {
+      // Immediately reveal sections that are taller than the viewport so they never stay stuck at opacity: 0
+      if (el.getBoundingClientRect().height > window.innerHeight * 0.85) {
+        revealSection(el);
+      } else {
+        observer.observe(el);
+      }
+    });
+  }
 
   // HTML5 Canvas particle mesh
   const canvas = document.getElementById("bg-canvas");
